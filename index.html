@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Music Festival Poster — Tailwind HTML</title>
+  <!-- Tailwind via CDN (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --deep-blue:#0f2740; /* background */
+      --coral:#f1665a;    /* main headline */
+      --sun:#f2b93b;      /* yellow accent */
+      --warm:#f49749;     /* guitar/body */
+    }
+    html,body{height:100%}
+    body{font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    /* Poster aspect ratio helper */
+    .poster{
+      aspect-ratio: 3/4; /* portrait */
+      max-width:480px;
+      width:90vw;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 12px 40px rgba(2,6,23,0.6);
+    }
+    /* Slight grain / texture effect */
+    .grain{background-image:linear-gradient(transparent 50%, rgba(255,255,255,0.012) 50%); background-size:1px 2px}
+  </style>
+</head>
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
+  <div class="poster grain bg-[color:var(--deep-blue)]">
+    <div class="relative h-full w-full p-8 flex flex-col justify-between text-white">
+      <!-- Top block: Title -->
+      <header class="space-y-2">
+        <h1 class="text-[48px] md:text-[64px] leading-none font-extrabold" style="color:var(--coral)">MUSIC<br/>FESTIVAL</h1>
+        <div class="flex items-center gap-4 mt-2">
+          <div class="text-[72px] md:text-[96px] font-extrabold" style="color:var(--sun)">23</div>
+          <div class="flex flex-col">
+            <span class="uppercase tracking-widest text-sm font-semibold" style="color:var(--sun)">August</span>
+            <span class="text-xs opacity-90">Saturday — Gates open 4pm</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Middle decorative area -->
+      <div class="relative flex-1 flex items-center justify-center">
+        <!-- Big abstract shapes using SVG for crispness -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <!-- coral circle top-right -->
+          <circle cx="320" cy="30" r="60" fill="var(--coral)" opacity="0.95" />
+          <!-- yellow dots -->
+          <circle cx="60" cy="170" r="22" fill="var(--sun)" />
+          <circle cx="180" cy="120" r="16" fill="var(--sun)" />
+          <!-- guitar silhouette -->
+          <g transform="translate(40,180) scale(0.95)">
+            <path d="M200 20c8 0 20 10 20 18v40c0 8-12 18-20 18s-40 0-40 0-2 36-2 50 10 32 10 32H80s10-16 10-32-2-50-2-50-34 0-40 0-20-10-20-18V38c0-8 12-18 20-18h152z" fill="var(--warm)"/>
+            <rect x="120" y="10" width="90" height="12" rx="6" transform="rotate(22 120 10)" fill="var(--coral)" opacity="0.95"/>
+            <!-- note -->
+            <path d="M40 320c0 14-10 22-18 22s-18-8-18-22 18-24 18-24l16-6v30z" fill="var(--coral)" opacity="0.95"/>
+          </g>
+        </svg>
+
+        <!-- Subtle center callout (optional) -->
+        <div class="relative z-10 text-center px-4">
+          <p class="text-sm uppercase tracking-widest text-white/90 mb-1">Live Music • Free Entry</p>
+        </div>
+      </div>
+
+      <!-- Footer info -->
+      <footer class="flex flex-col gap-2">
+        <div class="text-3xl md:text-4xl font-bold text-white">LIVE MUSIC</div>
+        <div class="uppercase tracking-wider text-[18px] font-semibold" style="color:var(--sun)">AT CENTRAL PARK</div>
+        <div class="mt-2 text-xs text-white/80">Line-up: The Echoes, Night Bloom, DJ Lumen • Food trucks &amp; merch • Parking available</div>
+
+        <!-- CTA buttons for web preview -->
+        <div class="mt-3 flex gap-3">
+          <a href="#" class="inline-block px-4 py-2 rounded-lg bg-white/10 border border-white/12 text-white text-sm">Get Tickets</a>
+          <a href="#" class="inline-block px-4 py-2 rounded-lg bg-[color:var(--sun)] text-[color:var(--deep-blue)] font-semibold text-sm">Add to Calendar</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Controls: small palette & export tips -->
+  <div class="fixed bottom-6 right-6 bg-white/95 p-4 rounded-xl shadow-md text-sm max-w-xs">
+    <strong class="block mb-2">Quick tips</strong>
+    <ul class="list-disc pl-4 text-gray-700">
+      <li>Tekan <code>Ctrl+S</code> untuk simpan halaman sebagai HTML/PNG.</li>
+      <li>Ubah warna di <code>:root</code> untuk kustomisasi cepat.</li>
+      <li>Resize poster dengan mengubah <code>max-width</code> pada <code>.poster</code>.</li>
+    </ul>
+  </div>
+</body>
+</html>
